@@ -21,6 +21,24 @@ function waFmt(v){var d=String(v||'').replace(/\D/g,'').replace(/^55(?=\d{10,11}
 function pad(n){return String(n).padStart(2,'0')}
 function ymd(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
 
+(function applyContent(){
+  var S=window.SITE;if(!S||typeof S!=='object')return;
+  function fmt(t){return esc(t).replace(/\*([^*\n]+)\*/g,'<b>$1</b>').replace(/\n+/g,' ')}
+  var ct=S.contato||{};['whatsapp','instagram','email','cidade'].forEach(function(k){if(typeof ct[k]==='string'&&ct[k].trim())CONFIG[k]=ct[k].trim()});
+  if(Array.isArray(S.hero))HERO=S.hero;
+  if(S.albums&&typeof S.albums==='object')ALBUMS=S.albums;
+  if(Array.isArray(S.videos))VIDEOS=S.videos.map(function(v){
+    v=Object.assign({},v);var m=!v.poster&&String(v.url||'').match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/))([\w-]{11})/);
+    if(m)v.poster='https://i.ytimg.com/vi/'+m[1]+'/hqdefault.jpg';return v});
+  var T=S.textos||{};
+  Array.prototype.forEach.call(document.querySelectorAll('[data-t]'),function(el){var v=T[el.getAttribute('data-t')];if(typeof v==='string'&&v.trim())el.innerHTML=fmt(v)});
+  var pt=$('#portrait');if(pt&&safeUrl(S.retrato)){pt.innerHTML='<img src="'+esc(safeUrl(S.retrato))+'" alt="Nathã Muniz, fotógrafo">'}
+  var fq=$('.faq');if(fq&&Array.isArray(S.faq)&&S.faq.length)fq.innerHTML=S.faq.filter(function(x){return x&&x.q&&x.a}).map(function(x){return '<details><summary>'+esc(x.q)+'</summary><p>'+esc(x.a)+'</p></details>'}).join('');
+  var dep=S.depoimentos;if(Array.isArray(dep))window.__DEP=dep.filter(function(d){return d&&d.texto});
+  Object.keys(S.albums||{}).forEach(function(slug){var a=(S.albums[slug]||[])[0],t=$('a.tile[href="'+slug+'.html"]');
+    if(a&&t&&!t.querySelector('img')){var u=safeUrl(a.capa)||(a.fotos&&a.fotos[0]&&safeUrl(a.fotos[0].thumb));if(u){var im=document.createElement('img');im.alt='';im.loading='lazy';im.src=u;t.insertBefore(im,t.firstChild)}}});
+})();
+
 function renderVideos(box,tipo,g){
   if(!box)return;
   var list=VIDEOS.filter(function(v){return !tipo||!v.tipo||v.tipo===tipo});
@@ -116,7 +134,7 @@ var PACKAGES=[
   {nome:'Viagens',de:null,ate:null,itens:['Cobertura durante a viagem','Roteiro definido com você','Fotos tratadas para entrega']},
   {nome:'Vídeo do evento',de:null,ate:null,itens:['Cobertura em vídeo do seu evento','Pode ser combinada com as fotos','Formato e duração definidos no orçamento']}
 ];  /* de / ate: valores em reais; deixe null para mostrar 'Valor sob orçamento' */
-var TESTIMONIALS=[]; /* {texto:'...', autor:'Nome, tipo de evento'} */
+var TESTIMONIALS=window.__DEP||[]; /* {texto:'...', autor:'Nome, tipo de evento'} */
 var brl=new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
 $('#pk').innerHTML=PACKAGES.map(function(p){
   var price=p.de&&p.ate?'De '+brl.format(p.de)+' a '+brl.format(p.ate):p.de?'A partir de '+brl.format(p.de):'Valor sob orçamento';
@@ -160,17 +178,36 @@ document.addEventListener('booked',renderCal);
 })()}else{(function(){
 var NICHO=JSON.parse(document.body.getAttribute("data-nicho"));
 (function gallery(){
-  var list=(PHOTOS[NICHO.slug]||[]).filter(function(p){return safeUrl(p.src)});
-  var box=$('#gal'),n=Math.max(list.length,0);
-  if(!n){
-    box.innerHTML=Array.from({length:6}).map(function(_,i){return '<div class="ph'+(i===0?' w':'')+'" style="--g:'+esc(NICHO.g)+'"><span>Fotos em breve</span></div>'}).join('');return;
+  var albums=((typeof ALBUMS!=='undefined'&&ALBUMS[NICHO.slug])||[]).filter(function(a){return a&&a.nome&&a.fotos&&a.fotos.length});
+  var box=$('#gal'),head=$('#gal-head'),list=[],n=0,cur=0,lb=null;
+  function empty(){
+    box.className='gal';
+    box.innerHTML=Array.from({length:6}).map(function(_,i){return '<div class="ph'+(i===0?' w':'')+'" style="--g:'+esc(NICHO.g)+'"><span>Fotos em breve</span></div>'}).join('');
   }
-  box.innerHTML=list.map(function(p,i){return '<button class="ph" type="button" data-i="'+i+'" aria-label="Ampliar foto '+(i+1)+'"><img src="'+esc(p.src)+'" alt="'+esc(p.alt||NICHO.nome)+'" loading="lazy"></button>'}).join('');
-  var cur=0,lb=null;
+  function grid(items){
+    list=items.filter(function(p){return safeUrl(p.src)});n=list.length;box.className='gal';
+    box.innerHTML=list.map(function(p,i){return '<button class="ph" type="button" data-i="'+i+'" aria-label="Ampliar foto '+(i+1)+'"><img src="'+esc(safeUrl(p.thumb)||p.src)+'" alt="'+esc(p.alt||NICHO.nome)+'" loading="lazy"></button>'}).join('');
+  }
+  function showAlbums(){
+    head.innerHTML='';box.className='gal albums';
+    box.innerHTML=albums.map(function(a,i){var c=safeUrl(a.capa)||safeUrl(a.fotos[0].thumb)||a.fotos[0].src;return '<button class="alb" type="button" data-a="'+i+'" aria-label="Ver fotos de '+esc(a.nome)+'"><img src="'+esc(c)+'" alt="'+esc(a.nome)+'" loading="lazy"><span class="nm">'+esc(a.nome)+'</span><span class="ct">'+a.fotos.length+' fotos</span></button>'}).join('');
+  }
+  function openAlbum(i){
+    var a=albums[i];head.innerHTML='<button class="back" type="button" data-back="1">← Todos os álbuns</button><h3>'+esc(a.nome)+'</h3>';
+    grid(a.fotos.map(function(p){return {src:p.src,thumb:p.thumb,alt:p.alt||a.nome}}));
+    head.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  if(albums.length)showAlbums();
+  else{
+    var flat=(PHOTOS[NICHO.slug]||[]).filter(function(p){return safeUrl(p.src)});
+    if(!flat.length){empty();}else grid(flat);
+  }
   function show(i){cur=(i+n)%n;lb.querySelector('img').src=safeUrl(list[cur].src);lb.querySelector('img').alt=list[cur].alt||NICHO.nome}
   function close(){if(lb){lb.remove();lb=null;document.removeEventListener('keydown',key)}}
   function key(e){if(e.key==='Escape')close();else if(e.key==='ArrowRight')show(cur+1);else if(e.key==='ArrowLeft')show(cur-1)}
+  head.addEventListener('click',function(e){if(e.target.closest('[data-back]')){showAlbums();box.scrollIntoView({behavior:'smooth',block:'start'})}});
   box.addEventListener('click',function(e){
+    var al=e.target.closest('[data-a]');if(al){openAlbum(+al.dataset.a);return}
     var b=e.target.closest('[data-i]');if(!b)return;
     lb=document.createElement('div');lb.className='lb';lb.setAttribute('role','dialog');lb.setAttribute('aria-modal','true');
     lb.innerHTML='<img alt=""><button type="button" class="cl">Fechar</button>'+(n>1?'<button type="button" class="pv" aria-label="Anterior">‹</button><button type="button" class="nx" aria-label="Próxima">›</button>':'');

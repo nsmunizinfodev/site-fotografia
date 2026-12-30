@@ -214,7 +214,18 @@ a.tile .go{position:relative;z-index:1;margin-left:auto;font-family:var(--font-m
 .vid .cap span{font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;opacity:.8}
 .vid::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(8,14,26,.6));pointer-events:none}
 .vid.hasv::after{display:none}
-.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:10px}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px}
+.gal.albums{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
+.alb{position:relative;aspect-ratio:4/5;border:0;padding:0;border-radius:4px;overflow:hidden;background:#0F1C30;color:#fff;text-align:left;cursor:pointer}
+.alb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.alb:hover img,.alb:focus-visible img{transform:scale(1.04)}
+.alb::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,28,48,0) 45%,rgba(15,28,48,.82) 100%)}
+.alb .nm{position:absolute;left:18px;right:18px;bottom:36px;z-index:1;font-family:var(--font-display,Georgia,serif);font-size:24px;line-height:1.15}
+.alb .ct{position:absolute;left:18px;bottom:16px;z-index:1;font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.85}
+.gal-head{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:14px}
+.gal-head:empty{display:none}
+.gal-head h3{font-family:var(--font-display,Georgia,serif);font-size:26px;font-weight:400;margin:0}
+.gal-head .back{border:1px solid currentColor;background:transparent;color:inherit;border-radius:999px;padding:8px 16px;font:inherit;font-size:14px;cursor:pointer}
 .gal .ph{position:relative;aspect-ratio:4/5;border-radius:3px;overflow:hidden;border:0;padding:0;background:var(--g);color:#fff;display:flex;align-items:flex-end;text-align:left}
 .gal .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .gal .ph span{position:relative;padding:10px;font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;opacity:.85}
