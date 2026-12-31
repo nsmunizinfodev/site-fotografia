@@ -1,3 +1,4 @@
+/* Gerado pelo Painel do Site. Para editar, use o painel. */
 window.SITE={
  "versao": 1,
  "textos": {},
@@ -17,88 +18,6 @@ window.SITE={
  ],
  "albums": {
   "casamentos": [
-   {
-    "id": "jacqueline-adriano",
-    "nome": "Jacqueline e Adriano",
-    "capa": "img/casamentos-jacqueline-adriano-01-p.jpg",
-    "fotos": [
-     {
-      "src": "img/casamentos-jacqueline-adriano-01.jpg",
-      "thumb": "img/casamentos-jacqueline-adriano-01-p.jpg",
-      "alt": "Jacqueline e Adriano · NSMuniz Fotografia"
-     },
-     {
-      "src": "img/casamentos-jacqueline-adriano-02.jpg",
-      "thumb": "img/casamentos-jacqueline-adriano-02-p.jpg",
-      "alt": "Jacqueline e Adriano · NSMuniz Fotografia"
-     },
-     {
-      "src": "img/casamentos-jacqueline-adriano-03.jpg",
-      "thumb": "img/casamentos-jacqueline-adriano-03-p.jpg",
-      "alt": "Jacqueline e Adriano · NSMuniz Fotografia"
-     },
-     {
-      "src": "img/casamentos-jacqueline-adriano-04.jpg",
-      "thumb": "img/casamentos-jacqueline-adriano-04-p.jpg",
-      "alt": "Jacqueline e Adriano · NSMuniz Fotografia"
-     },
-     {
-      "src": "img/casamentos-jacqueline-adriano-05.jpg",
-      "thumb": "img/casamentos-jacqueline-adriano-05-p.jpg",
-      "alt": "Jacqueline e Adriano · NSMuniz Fotografia"
-     },
-     {
-      "src": "img/casamentos-jacqueline-adriano-06.jpg",
-      "thumb": "img/casamentos-jacqueline-adriano-06-p.jpg",
-      "alt": "Jacqueline e Adriano · NSMuniz Fotografia"
-     },
-     {
-      "src": "img/casamentos-jacqueline-adriano-07.jpg",
-      "thumb": "img/casamentos-jacqueline-adriano-07-p.jpg",
-      "alt": "Jacqueline e Adriano · NSMuniz Fotografia"
-     },
-     {
-      "src": "img/casamentos-jacqueline-adriano-08.jpg",
-      "thumb": "img/casamentos-jacqueline-adriano-08-p.jpg",
-      "alt": "Jacqueline e Adriano · NSMuniz Fotografia"
-     },
-     {
-      "src": "img/casamentos-jacqueline-adriano-09.jpg",
-      "thumb": "img/casamentos-jacqueline-adriano-09-p.jpg",
-      "alt": "Jacqueline e Adriano · NSMuniz Fotografia"
-     },
-     {
-      "src": "img/casamentos-jacqueline-adriano-10.jpg",
-      "thumb": "img/casamentos-jacqueline-adriano-10-p.jpg",
-      "alt": "Jacqueline e Adriano · NSMuniz Fotografia"
-     },
-     {
-      "src": "img/casamentos-jacqueline-adriano-11.jpg",
-      "thumb": "img/casamentos-jacqueline-adriano-11-p.jpg",
-      "alt": "Jacqueline e Adriano · NSMuniz Fotografia"
-     },
-     {
-      "src": "img/casamentos-jacqueline-adriano-12.jpg",
-      "thumb": "img/casamentos-jacqueline-adriano-12-p.jpg",
-      "alt": "Jacqueline e Adriano · NSMuniz Fotografia"
-     },
-     {
-      "src": "img/casamentos-jacqueline-adriano-13.jpg",
-      "thumb": "img/casamentos-jacqueline-adriano-13-p.jpg",
-      "alt": "Jacqueline e Adriano · NSMuniz Fotografia"
-     },
-     {
-      "src": "img/casamentos-jacqueline-adriano-14.jpg",
-      "thumb": "img/casamentos-jacqueline-adriano-14-p.jpg",
-      "alt": "Jacqueline e Adriano · NSMuniz Fotografia"
-     },
-     {
-      "src": "img/casamentos-jacqueline-adriano-15.jpg",
-      "thumb": "img/casamentos-jacqueline-adriano-15-p.jpg",
-      "alt": "Jacqueline e Adriano · NSMuniz Fotografia"
-     }
-    ]
-   },
    {
     "id": "evellyn-samuel",
     "nome": "Evellyn e Samuel",
