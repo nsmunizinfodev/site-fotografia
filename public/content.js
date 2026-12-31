@@ -4,16 +4,19 @@ window.SITE={
  "textos": {},
  "hero": [
   {
-   "src": "img/capa1.jpg"
+   "src": "img/capa-inicio-mybtoheir96s.jpg"
   },
   {
-   "src": "img/capa2.jpg"
+   "src": "img/capa-inicio-mybtouffy9dj.jpg"
   },
   {
-   "src": "img/capa3.jpg"
+   "src": "img/capa-inicio-mybtpfpw8ft4.jpg"
   },
   {
-   "src": "img/capa4.jpg"
+   "src": "img/capa-inicio-mybtq3co0c2c.jpg"
+  },
+  {
+   "src": "img/capa-inicio-mybtqqjgt6sb.jpg"
   }
  ],
  "albums": {
