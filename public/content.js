@@ -171,6 +171,88 @@ window.SITE={
       "alt": "Pablo e Maria · Pré-wedding · NSMuniz Fotografia"
      }
     ]
+   },
+   {
+    "id": "jacqueline-e-adriano",
+    "nome": "Jacqueline e Adriano",
+    "capa": "img/casamentos-jacqueline-e-adriano-mybt9vkfei0u-p.jpg",
+    "fotos": [
+     {
+      "src": "img/casamentos-jacqueline-e-adriano-mybt9vkfei0u.jpg",
+      "thumb": "img/casamentos-jacqueline-e-adriano-mybt9vkfei0u-p.jpg",
+      "alt": "Jacqueline e Adriano · NSMuniz Fotografia"
+     },
+     {
+      "src": "img/casamentos-jacqueline-e-adriano-mybt9scb4mle.jpg",
+      "thumb": "img/casamentos-jacqueline-e-adriano-mybt9scb4mle-p.jpg",
+      "alt": "Jacqueline e Adriano · NSMuniz Fotografia"
+     },
+     {
+      "src": "img/casamentos-jacqueline-e-adriano-mybt9shbk04e.jpg",
+      "thumb": "img/casamentos-jacqueline-e-adriano-mybt9shbk04e-p.jpg",
+      "alt": "Jacqueline e Adriano · NSMuniz Fotografia"
+     },
+     {
+      "src": "img/casamentos-jacqueline-e-adriano-mybt9slftvey.jpg",
+      "thumb": "img/casamentos-jacqueline-e-adriano-mybt9slftvey-p.jpg",
+      "alt": "Jacqueline e Adriano · NSMuniz Fotografia"
+     },
+     {
+      "src": "img/casamentos-jacqueline-e-adriano-mybt9sqde0bf.jpg",
+      "thumb": "img/casamentos-jacqueline-e-adriano-mybt9sqde0bf-p.jpg",
+      "alt": "Jacqueline e Adriano · NSMuniz Fotografia"
+     },
+     {
+      "src": "img/casamentos-jacqueline-e-adriano-mybt9su7b2jw.jpg",
+      "thumb": "img/casamentos-jacqueline-e-adriano-mybt9su7b2jw-p.jpg",
+      "alt": "Jacqueline e Adriano · NSMuniz Fotografia"
+     },
+     {
+      "src": "img/casamentos-jacqueline-e-adriano-mybt9syejc9m.jpg",
+      "thumb": "img/casamentos-jacqueline-e-adriano-mybt9syejc9m-p.jpg",
+      "alt": "Jacqueline e Adriano · NSMuniz Fotografia"
+     },
+     {
+      "src": "img/casamentos-jacqueline-e-adriano-mybt9t2zew36.jpg",
+      "thumb": "img/casamentos-jacqueline-e-adriano-mybt9t2zew36-p.jpg",
+      "alt": "Jacqueline e Adriano · NSMuniz Fotografia"
+     },
+     {
+      "src": "img/casamentos-jacqueline-e-adriano-mybt9t73xtfd.jpg",
+      "thumb": "img/casamentos-jacqueline-e-adriano-mybt9t73xtfd-p.jpg",
+      "alt": "Jacqueline e Adriano · NSMuniz Fotografia"
+     },
+     {
+      "src": "img/casamentos-jacqueline-e-adriano-mybt9taqy8up.jpg",
+      "thumb": "img/casamentos-jacqueline-e-adriano-mybt9taqy8up-p.jpg",
+      "alt": "Jacqueline e Adriano · NSMuniz Fotografia"
+     },
+     {
+      "src": "img/casamentos-jacqueline-e-adriano-mybt9uz92g59.jpg",
+      "thumb": "img/casamentos-jacqueline-e-adriano-mybt9uz92g59-p.jpg",
+      "alt": "Jacqueline e Adriano · NSMuniz Fotografia"
+     },
+     {
+      "src": "img/casamentos-jacqueline-e-adriano-mybt9v3d8shb.jpg",
+      "thumb": "img/casamentos-jacqueline-e-adriano-mybt9v3d8shb-p.jpg",
+      "alt": "Jacqueline e Adriano · NSMuniz Fotografia"
+     },
+     {
+      "src": "img/casamentos-jacqueline-e-adriano-mybt9v7dchv5.jpg",
+      "thumb": "img/casamentos-jacqueline-e-adriano-mybt9v7dchv5-p.jpg",
+      "alt": "Jacqueline e Adriano · NSMuniz Fotografia"
+     },
+     {
+      "src": "img/casamentos-jacqueline-e-adriano-mybt9vcpcxe8.jpg",
+      "thumb": "img/casamentos-jacqueline-e-adriano-mybt9vcpcxe8-p.jpg",
+      "alt": "Jacqueline e Adriano · NSMuniz Fotografia"
+     },
+     {
+      "src": "img/casamentos-jacqueline-e-adriano-mybt9vgjw2et.jpg",
+      "thumb": "img/casamentos-jacqueline-e-adriano-mybt9vgjw2et-p.jpg",
+      "alt": "Jacqueline e Adriano · NSMuniz Fotografia"
+     }
+    ]
    }
   ],
   "15-anos": [
